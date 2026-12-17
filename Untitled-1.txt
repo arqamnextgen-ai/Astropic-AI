@@ -1,0 +1,100 @@
+[Skip to main content](http://localhost:3000/products/cloud#main-content)
+[ASTROPICAI & Advanced Technology](http://localhost:3000/)
+[AI & Technology](http://localhost:3000/technology)
+[Enterprise](http://localhost:3000/enterprise)
+[Developers](http://localhost:3000/developers)
+[Research](http://localhost:3000/research)
+[Launch & Updatesv2026.1](http://localhost:3000/launch)
+[Pricing](http://localhost:3000/pricing)
+[Sign In](http://localhost:3000/auth/login)
+[Platform Portal](http://localhost:3000/dashboard)
+
+# Astropic Cloud
+
+“Dedicated AI Compute. Sovereign, Scalable, and Sustainable.”
+Astropic Cloud provides sovereign, high-performance computing infrastructure engineered specifically for frontier AI workloads. Offering bare-metal NVIDIA H100/H200 and custom accelerator clusters with 3.2 Tbps InfiniBand fabrics, confidential compute enclaves, automated Kubernetes orchestration, and carbon-intelligent power scheduling, Astropic Cloud ensures enterprises maintain complete architectural data sovereignty and cost predictability.
+[Reserve GPU Cluster Capacity](http://localhost:3000/products/cloud#preview)
+[Bare-Metal & InfiniBand Specs](http://localhost:3000/developers/docs/cloud)
+
+```
+# Astropic Cloud Distributed Training Job Specification #SBATCH --nodes=16 #SBATCH --gpus-per-node=8 #SBATCH --network=infiniband_ndr_quantum2 #SBATCH --storage-mount=astropic-nvme-fs:/workspace/checkpoints srun torchrun \ --nnodes=16 --nproc_per_node=8 \ --rdzv_backend=c10d --rdzv_endpoint=$MASTER_ADDR:29500 \ pretrain_astropic_70b.py \ --deepspeed zero3_offload.json \ --egress-protection=enclave-strict
+```
+
+Sub-50 microsecond read latency across petabyte dataset caches with auto-tiering.
+Export training weights and model checkpoints without unexpected network transfer bills.
+
+## Engineered for Sovereign Frontier Compute
+
+Explore the operational modules powering Astropic Cloud.
+
+### High-Density GPU Clusters
+Instant provisioning of 8x to 512x GPU bare-metal nodes with ultra-fast NVLink and RDMA fabrics.
+
+### Sovereign Data Enclaves
+Hardware memory-encrypted confidential computing guaranteeing zero host or provider access.
+
+### Slurm & Kubernetes Native
+Seamless batch job scheduling with pre-configured PyTorch, JAX, and DeepSpeed images.
+
+### High-IOPS Distributed Filesystem
+NVMe-over-Fabrics shared storage delivering 20M+ IOPS for petabyte-scale training sets.
+
+### Zero Egress Pricing Model
+Predictable flat-rate billing without predatory bandwidth transfer penalties.
+
+### Carbon-Intelligent Scheduler
+Automatically routes non-urgent training jobs to data center zones with surplus green energy.
+
+## Reserve Astropic Cloud Compute
+
+Direct procurement for multi-node GPU clusters, dedicated VPCs, and sovereign private enclaves.
+By submitting, you agree to receive pilot onboarding communications. We do not sell or distribute contact records.
+[ASTROPICAI & Advanced Technology](http://localhost:3000/)
+To build intelligent, reliable, and scalable technology that empowers people, organizations, and enterprises to solve complex problems and achieve more.
+- [ASTRA (Campus Intelligence)](http://localhost:3000/products/astra)
+- [AURIX (Autonomous Execution)](http://localhost:3000/products/aurix)
+- [Astropic AI Studio](http://localhost:3000/products/ai-studio)
+- [Astropic Research Platform](http://localhost:3000/products/research-platform)
+- [Astropic API Platform](http://localhost:3000/products/api-platform)
+- [Astropic Quantum Research](http://localhost:3000/products/quantum-research)
+- [Astropic Cloud](http://localhost:3000/products/cloud)
+- [Full Catalogue →](http://localhost:3000/products)
+[ASTRA (Campus Intelligence)](http://localhost:3000/products/astra)
+[AURIX (Autonomous Execution)](http://localhost:3000/products/aurix)
+[Astropic AI Studio](http://localhost:3000/products/ai-studio)
+[Astropic Research Platform](http://localhost:3000/products/research-platform)
+[Astropic API Platform](http://localhost:3000/products/api-platform)
+[Astropic Quantum Research](http://localhost:3000/products/quantum-research)
+[Astropic Cloud](http://localhost:3000/products/cloud)
+[Full Catalogue →](http://localhost:3000/products)
+- [Higher Education](http://localhost:3000/solutions#education)
+- [Enterprise Automation](http://localhost:3000/solutions#enterprise)
+- [Software Engineering](http://localhost:3000/solutions#software-development)
+- [Scientific Research](http://localhost:3000/solutions#research)
+[Higher Education](http://localhost:3000/solutions#education)
+[Enterprise Automation](http://localhost:3000/solutions#enterprise)
+[Software Engineering](http://localhost:3000/solutions#software-development)
+[Scientific Research](http://localhost:3000/solutions#research)
+- [API Architecture & SDKs](http://localhost:3000/developers)
+- [Technical Whitepapers](http://localhost:3000/research)
+- [AST Verification Pipeline](http://localhost:3000/technology)
+- [Academic & Pro Pricing](http://localhost:3000/pricing)
+[API Architecture & SDKs](http://localhost:3000/developers)
+[Technical Whitepapers](http://localhost:3000/research)
+[AST Verification Pipeline](http://localhost:3000/technology)
+[Academic & Pro Pricing](http://localhost:3000/pricing)
+- [About ASTROPIC AI](http://localhost:3000/about)
+- [Enterprise IAM & VPC](http://localhost:3000/enterprise)
+- [Trust Center & Security](http://localhost:3000/trust)
+- [Newsroom Dispatches](http://localhost:3000/newsroom)
+- [Contact & Sales](http://localhost:3000/contact)
+[About ASTROPIC AI](http://localhost:3000/about)
+[Enterprise IAM & VPC](http://localhost:3000/enterprise)
+[Trust Center & Security](http://localhost:3000/trust)
+[Newsroom Dispatches](http://localhost:3000/newsroom)
+[Contact & Sales](http://localhost:3000/contact)
+[Privacy Policy](http://localhost:3000/trust/privacy)
+[Terms of Service](http://localhost:3000/trust/terms)
+[Security](http://localhost:3000/trust/security)
+[GitHub](https://github.com/placeholder-astropic)
+[Network](https://x.com/placeholder_astropic)

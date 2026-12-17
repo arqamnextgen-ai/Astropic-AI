@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f6;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --border: #e2ded4;
+  --border-gold: rgba(197, 168, 128, 0.45);
+  --muted: #f4f1ea;
+  --muted-foreground: #475569;
+  --oxford-navy: #002147;
+  --harvard-crimson: #a51c30;
+  --academic-gold: #c5a880;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Academic Serif Headings */
+h1, h2, h3, .font-academic-serif {
+  font-family: 'Newsreader', 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+/* Collegiate Seal / Roman Monogram Typography */
+.font-seal {
+  font-family: 'Cinzel', 'Newsreader', Georgia, serif;
+  letter-spacing: 0.06em;
+}
+
+/* 3D Motion & Interactive Perspective Depth */
+.perspective-container {
+  perspective: 1200px;
+}
+
+.card-3d {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: translateY(-6px) rotateX(1.8deg) rotateY(-1.2deg);
+  box-shadow: 0 20px 40px -12px rgba(0, 33, 71, 0.08), 0 0 0 1px rgba(197, 168, 128, 0.4);
+}
+
+.academic-card {
+  background: #ffffff;
+  border: 1px solid #e2ded4;
+  box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.04), 0 10px 28px -6px rgba(15, 23, 42, 0.06);
+}
+
+.surface-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.surface-glass-dark {
+  background: rgba(0, 33, 71, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Subtle Academic Watermark / Parchment Grid */
+.bg-parchment-pattern {
+  background-color: #faf9f6;
+  background-image: radial-gradient(rgba(197, 168, 128, 0.12) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Academic Gold Ribbon & Hairline Dividers */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(197, 168, 128, 0.6) 50%, transparent 100%);
+}
+
+.crimson-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(165, 28, 48, 0.5) 50%, transparent 100%);
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Refined Ivory Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #faf9f6;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d4ca;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b3a7;
+}

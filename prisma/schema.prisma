@@ -1,0 +1,237 @@
+// Prisma Schema for ASTROPIC Multi-Tenant Platform & SaaS Ecosystem
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  passwordHash  String
+  role          String    @default("USER") // USER, ADMIN, SYSTEM
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  memberships   OrganizationMembership[]
+  auditLogs     AuditLog[]
+}
+
+model Organization {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  plan          String    @default("starter") // starter, pro, business, enterprise
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  members       OrganizationMembership[]
+  entitlements  ProductEntitlement[]
+  subscriptions Subscription[]
+  apiKeys       APIKey[]
+  auditLogs     AuditLog[]
+  invitations   OrganizationInvitation[]
+  billingEvents BillingEvent[]
+  invoices      InvoiceRecord[]
+}
+
+model OrganizationMembership {
+  id              String        @id @default(cuid())
+  userId          String
+  organizationId  String
+  role            String        @default("MEMBER") // OWNER, ADMIN, MEMBER
+  createdAt       DateTime      @default(now())
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+}
+
+model Product {
+  id                String    @id @default(cuid())
+  slug              String    @unique // astra, aurix, or custom slug
+  name              String
+  tagline           String    @default("")
+  shortDescription  String    @default("")
+  longDescription   String    @default("")
+  category          String    // Higher Education, Autonomous Engineering, Enterprise Systems, etc.
+  status            String    @default("in-development") // concept, in-development, private-beta, public-beta, available, deprecated
+  statusBadge       String    @default("Beta Access")
+  version           String
+  docsUrl           String?
+  pricingUrl        String?
+  launchDate        String?
+  highlights        String?   // JSON stringified array of highlight bullet strings
+  features          String?   // JSON stringified array of {title, description, status}
+  metrics           String?   // JSON stringified array of {label, value}
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @default(now()) @updatedAt
+
+  entitlements      ProductEntitlement[]
+  releaseNotes      ReleaseNote[]
+  announcements     LaunchAnnouncement[]
+}
+
+model ReleaseNote {
+  id          String    @id @default(cuid())
+  productId   String
+  version     String
+  title       String
+  notes       String
+  releasedAt  DateTime  @default(now())
+
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductEntitlement {
+  id              String        @id @default(cuid())
+  organizationId  String
+  productId       String
+  status          String        @default("active") // active, suspended, pending
+  enabledAt       DateTime      @default(now())
+
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  product         Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, productId])
+}
+
+model Subscription {
+  id                    String        @id @default(cuid())
+  organizationId        String
+  plan                  String        // starter, pro, business, enterprise
+  status                String        @default("trialing") // trialing, active, past_due, canceled
+  currency              String        @default("USD")
+  currentPeriodStart    DateTime      @default(now())
+  currentPeriodEnd      DateTime
+  paymentProvider       String        @default("none") // none, stripe, razorpay
+  externalSubscriptionId String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  organization          Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model APIKey {
+  id              String        @id @default(cuid())
+  organizationId  String
+  name            String
+  keyPrefix       String        // e.g. "ast_live_..."
+  keyHash         String        @unique // SHA-256 hash
+  scopes          String        // comma-delimited e.g. "read,write,aurix.execute"
+  revoked         Boolean       @default(false)
+  lastUsedAt      DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime      @default(now())
+
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model ContactSubmission {
+  id          String    @id @default(cuid())
+  name        String
+  email       String
+  company     String?
+  inquiryType String    // sales, support, partnership, research, media, general
+  message     String
+  status      String    @default("pending") // pending, reviewed, resolved
+  adminNotes  String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+}
+
+model EarlyAccessRequest {
+  id              String    @id @default(cuid())
+  name            String
+  email           String
+  organization    String
+  productInterest String    // astra, aurix, both, or custom product slug
+  useCase         String
+  status          String    @default("pending") // pending, approved, waitlisted
+  adminNotes      String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
+}
+
+model NewsletterSubscriber {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  status        String    @default("active") // active, unsubscribed
+  subscribedAt  DateTime  @default(now())
+}
+
+model LaunchAnnouncement {
+  id            String    @id @default(cuid())
+  productId     String?
+  title         String
+  slug          String    @unique
+  version       String
+  summary       String
+  content       String
+  releaseType   String    // major, feature, improvement, security, preview, beta, deprecation
+  status        String    @default("published") // draft, published, archived
+  publishedAt   DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+
+  product       Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id              String        @id @default(cuid())
+  organizationId  String?
+  userId          String?
+  action          String
+  resource        String
+  details         String?
+  ipAddress       String?
+  createdAt       DateTime      @default(now())
+
+  organization    Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  user            User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model OrganizationInvitation {
+  id              String        @id @default(cuid())
+  organizationId  String
+  email           String
+  role            String        @default("MEMBER") // ADMIN, MEMBER
+  token           String        @unique
+  status          String        @default("pending") // pending, accepted, revoked, expired
+  expiresAt       DateTime
+  createdAt       DateTime      @default(now())
+
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model BillingEvent {
+  id              String        @id @default(cuid())
+  organizationId  String?
+  provider        String        // stripe, razorpay
+  eventId         String        @unique // external event ID for idempotency verification
+  eventType       String        // invoice.paid, customer.subscription.updated, etc.
+  status          String        @default("processed") // processed, failed, ignored
+  payload         String?       // JSON stringified payload snapshot
+  processedAt     DateTime      @default(now())
+
+  organization    Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+}
+
+model InvoiceRecord {
+  id              String        @id @default(cuid())
+  organizationId  String
+  invoiceNumber   String        @unique
+  amount          Int           // in cents or smallest currency unit
+  currency        String        @default("USD")
+  status          String        @default("paid") // draft, open, paid, void, uncollectible
+  paidAt          DateTime?
+  hostedInvoiceUrl String?
+  createdAt       DateTime      @default(now())
+
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
